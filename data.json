@@ -1,0 +1,177 @@
+{
+ "events": {
+  "summit": {
+   "day": "7",
+   "start": "9:30",
+   "end": "17:00",
+   "title": "Саммит",
+   "who": {
+    "1": "yes",
+    "2": "yes"
+   },
+   "color": "butter",
+   "band": true
+  },
+  "expo8": {
+   "day": "8",
+   "start": "10:00",
+   "end": "17:00",
+   "title": "Экспо",
+   "who": {
+    "1": "yes",
+    "2": "yes"
+   },
+   "color": "sky",
+   "band": true
+  },
+  "expo9": {
+   "day": "9",
+   "start": "10:00",
+   "end": "17:00",
+   "title": "Экспо",
+   "who": {
+    "1": "yes",
+    "2": "yes"
+   },
+   "color": "sky",
+   "band": true
+  },
+  "expo10": {
+   "day": "10",
+   "start": "10:00",
+   "end": "17:00",
+   "title": "Экспо",
+   "who": {
+    "1": "yes",
+    "2": "yes"
+   },
+   "color": "sky",
+   "band": true
+  },
+  "expo11": {
+   "day": "11",
+   "start": "10:00",
+   "end": "17:00",
+   "title": "Экспо",
+   "who": {
+    "1": "yes",
+    "2": "yes"
+   },
+   "color": "sky",
+   "band": true
+  },
+  "pitch": {
+   "day": "8",
+   "start": "18:00",
+   "end": "21:00",
+   "title": "Startup Pitch & Networking",
+   "who": {
+    "1": "yes",
+    "2": "yes"
+   },
+   "color": "peach",
+   "place": "MAKTABI (DWTC)",
+   "price": "18 $",
+   "url": "https://luma.com/wplmptzy"
+  },
+  "f1": {
+   "day": "5",
+   "start": "16:30",
+   "end": "20:30",
+   "title": "Capital Gathering F1",
+   "who": {
+    "0": "maybe",
+    "1": "yes"
+   },
+   "color": "mint",
+   "place": "Абу-Даби",
+   "note": "Заявка на одобрении",
+   "url": "https://luma.com/my3m1ane"
+  },
+  "phystech": {
+   "day": "7",
+   "start": "17:00",
+   "end": "23:00",
+   "title": "Физтех-квартирник",
+   "who": {
+    "1": "maybe"
+   },
+   "color": "lavender",
+   "price": "100–200 $"
+  },
+  "capybara": {
+   "day": "12",
+   "start": "17:00",
+   "end": "22:00",
+   "title": "The Capybara Party",
+   "who": {
+    "0": "yes",
+    "1": "yes",
+    "2": "maybe"
+   },
+   "color": "rose",
+   "place": "Helipad by Frozen Cherry",
+   "price": "120 AED",
+   "buffer": 30
+  }
+ },
+ "avail": {
+  "5-0": {
+   "mode": "free",
+   "note": "Свободна (день приезда)"
+  },
+  "6-0": {
+   "mode": "free",
+   "note": "Свободна"
+  },
+  "7-0": {
+   "mode": "busy",
+   "note": "Занята весь день до позднего вечера"
+  },
+  "8-0": {
+   "mode": "hours",
+   "note": "Днём работает, вечером свободна",
+   "slots": [
+    {
+     "kind": "busy",
+     "start": "9:00",
+     "end": "16:00"
+    }
+   ]
+  },
+  "9-0": {
+   "mode": "hours",
+   "note": "Занята весь день до 21:30 (наверное), вечером физически дома",
+   "slots": [
+    {
+     "kind": "busy",
+     "start": "6:00",
+     "end": "21:30"
+    }
+   ]
+  },
+  "10-0": {
+   "mode": "busy",
+   "note": "Занята весь день до вечера"
+  },
+  "11-0": {
+   "mode": "hours",
+   "note": "Занята днём",
+   "slots": [
+    {
+     "kind": "busy",
+     "start": "9:00",
+     "end": "15:00"
+    }
+   ]
+  },
+  "12-0": {
+   "mode": "free",
+   "note": "Свободна, но может пойдёт на вечеринку (надо решить)"
+  },
+  "13-0": {
+   "mode": "free",
+   "note": "Свободна (день отъезда)"
+  }
+ }
+}
