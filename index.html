@@ -34,170 +34,69 @@
   .col:last-child { border-right: 1px solid var(--line-strong); }
   .band { position: absolute; left: 0; right: 0; z-index: 1; pointer-events: none; }
   .band b { position: absolute; left: 8px; top: 4px; font-size: 11px; font-weight: 600; color: var(--muted); letter-spacing: .02em; }
-  a.ev { display: block; text-decoration: none; cursor: pointer; }
-  a.ev:hover { text-decoration: underline; }
   .ev { position: absolute; z-index: 2; left: 3px; right: 3px; border-radius: 8px; padding: 3px 7px; overflow: hidden; font-size: 12px; font-weight: 600; color: var(--ink); }
+  button, input, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  .note { display: block; width: calc(100% - 6px); height: 100%; border: 0; text-align: left; overflow-wrap: anywhere; }
+  .note.empty { background: none; color: var(--muted); box-shadow: inset 0 0 0 1px var(--line-strong); }
+  .note i { display: inline-block; width: 7px; height: 7px; border-radius: 50%; margin-right: 5px; }
+  .col { cursor: copy; }
+  .band b { pointer-events: auto; cursor: pointer; right: 4px; }
+  .ev { text-align: left; display: flex; flex-direction: column; align-items: flex-start; justify-content: flex-start; overflow-wrap: anywhere; cursor: pointer; line-height: 1.25; }
+  .ev small { display: block; font-size: 11px; font-weight: 500; margin-top: 1px; }
+  .buf { position: absolute; pointer-events: none; border-radius: 8px; z-index: 2; }
+  .status { margin: 10px 0 0; padding: 8px 12px; border-radius: 8px; background: rgba(245,200,80,.3); font-size: 13px; }
+  .status[hidden] { display: none; }
+  .link { border: 0; background: none; padding: 0; text-decoration: underline; text-underline-offset: 2px; }
+  .add { position: fixed; right: 16px; bottom: max(16px, env(safe-area-inset-bottom)); z-index: 20; border: 0; border-radius: 12px;
+    padding: 13px 18px; background: var(--ink); color: #fff; font-weight: 700; box-shadow: 0 4px 16px rgba(58,53,46,.25); }
+  .foot { margin: 28px 0 60px; color: var(--muted); font-size: 13px; }
+  :focus-visible { outline: 2px solid #2f7fc4; outline-offset: 2px; }
+  dialog { width: min(460px, calc(100vw - 24px)); max-height: calc(100dvh - 24px); border: 0; border-radius: 14px; padding: 20px; color: var(--ink); overflow: auto; }
+  dialog::backdrop { background: rgba(58,53,46,.4); }
+  dialog h2 { margin: 0 0 14px; font-size: 20px; letter-spacing: -.01em; overflow-wrap: anywhere; }
+  dialog p { margin: 0 0 8px; overflow-wrap: anywhere; }
+  label.f { display: block; margin-bottom: 12px; font-size: 13px; font-weight: 600; min-width: 0; }
+  .f input, .f select, .slot input, .slot select { display: block; width: 100%; min-width: 0; height: 42px; margin-top: 4px; padding: 0 10px; font-size: 16px; font-weight: 400;
+    border: 1px solid var(--line-strong); border-radius: 8px; background: #fff; }
+  .row { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 8px; }
+  .two { display: grid; grid-template-columns: 1.6fr 1fr; gap: 8px; }
+  .person { display: grid; grid-template-columns: 50px 1fr; align-items: center; margin-bottom: 6px; font-weight: 600; font-size: 13px; }
+  .seg { display: flex; background: var(--chip); border-radius: 8px; padding: 3px; }
+  .seg label { flex: 1; text-align: center; font-size: 13px; font-weight: 500; }
+  .seg input, .sw input { position: absolute; opacity: 0; }
+  .seg span { display: block; padding: 7px 2px; border-radius: 6px; cursor: pointer; white-space: nowrap; }
+  .seg input:checked + span { background: var(--ink); color: #fff; }
+  .seg input:focus-visible + span, .sw input:focus-visible + span { outline: 2px solid #2f7fc4; outline-offset: 2px; }
+  .sw { display: flex; gap: 10px; margin: 14px 0; }
+  .sw span { display: block; width: 30px; height: 30px; border-radius: 50%; cursor: pointer; }
+  .sw input:checked + span { box-shadow: 0 0 0 2px #fff, 0 0 0 4px var(--ink); }
+  .check { display: flex; gap: 8px; align-items: center; margin-bottom: 8px; font-size: 13px; }
+  .slot { display: grid; grid-template-columns: 1.2fr 1fr 1fr 30px; gap: 6px; align-items: center; margin-bottom: 6px; }
+  .slot input { padding: 0 6px; }
+  .x { border: 0; background: none; font-size: 20px; height: 42px; color: var(--muted); }
+  .err { color: #b3261e; font-size: 13px; }
+  .err:empty { display: none; }
+  .acts { display: flex; gap: 8px; margin-top: 18px; }
+  .acts button, .acts a { border: 0; border-radius: 9px; padding: 11px 16px; background: var(--chip); font-weight: 600; color: var(--ink); text-decoration: none; }
+  .acts .main { background: var(--ink); color: #fff; }
+  .acts .del { margin-left: auto; background: none; color: #b3261e; padding-inline: 4px; }
+  @media (max-width: 480px) {
+    .row { grid-template-columns: 1fr 1fr; }
+    .row label:first-child { grid-column: 1 / -1; }
+    .slot input::-webkit-calendar-picker-indicator { display: none; }
+  }
 </style>
 </head>
 <body>
 <div class="wrap">
+  <div class="status" id="status" role="status" hidden></div>
   <div class="names"><span></span><span>Маша</span><span>Света</span><span>Рома</span></div>
   <div id="days"></div>
+  <div class="foot"><button class="link" id="access">Общий доступ к редактированию</button></div>
 </div>
-<script>
-var FROM = 6, TO = 24, HH = 40;           // шкала дня: с 6:00 до 24:00, 40px на час
-var DAYS = [['5','Суббота'],['6','Воскресенье'],['7','Понедельник'],['8','Вторник'],['9','Среда'],['10','Четверг'],['11','Пятница'],['12','Суббота'],['13','Воскресенье']];
-
-// Пастельные цвета: один цвет = одно мероприятие у всех, кто на него идёт
-var PALETTE = {
-  butter:   [245, 200, 80],
-  sky:      [110, 175, 235],
-  rose:     [240, 130, 170],
-  mint:     [100, 200, 170],
-  lavender: [165, 140, 230],
-  peach:    [245, 160, 110],
-  gray:     [140, 135, 125]
-};
-function rgba(name, a) { var c = PALETTE[name]; return 'rgba(' + c[0] + ',' + c[1] + ',' + c[2] + ',' + a + ')'; }
-
-// Фоновые плашки: day, start, end, label, c (цвет); who — у кого (0 Маша, 1 Света, 2 Рома), без who — у всех
-var BANDS = [
-  { day: '7',  start: '9:30',  end: '17:00', label: 'Саммит 9:30–17:00', c: 'butter', who: [1, 2] },
-  { day: '8',  start: '10:00', end: '17:00', label: 'Экспо 10:00–17:00', c: 'sky', who: [1, 2] },
-  { day: '9',  start: '10:00', end: '17:00', label: 'Экспо 10:00–17:00', c: 'sky', who: [1, 2] },
-  { day: '10', start: '10:00', end: '17:00', label: 'Экспо 10:00–17:00', c: 'sky', who: [1, 2] },
-  { day: '11', start: '10:00', end: '17:00', label: 'Экспо 10:00–17:00', c: 'sky', who: [1, 2] }
-];
-
-// Заметки над колонкой человека (то, что сказано без точного времени): day, who, text
-var NOTES = [
-  { day: '5',  who: 0, text: 'Свободна (день приезда)' },
-  { day: '6',  who: 0, text: 'Свободна' },
-  { day: '7',  who: 0, text: 'Занята весь день до позднего вечера' },
-  { day: '8',  who: 0, text: 'Днём работает, вечером свободна' },
-  { day: '9',  who: 0, text: 'Занята весь день до 21:30 (наверное), вечером физически дома' },
-  { day: '10', who: 0, text: 'Занята весь день до вечера' },
-  { day: '11', who: 0, text: 'Занята днём' },
-  { day: '12', who: 0, text: 'Свободна, но может пойдёт на вечеринку (надо решить)' },
-  { day: '13', who: 0, text: 'Свободна (день отъезда)' }
-];
-
-// События: day, who, start, end, text, c (цвет мероприятия)
-// kind: 'solid' — само событие; 'buf' — полчаса до/после (прозрачнее); 'busy' — занятость (штриховка)
-var EVENTS = [
-  { day: '7',  who: 0, start: '6:00', end: '24:00', text: 'Занята весь день', c: 'gray', kind: 'busy' },
-  { day: '8',  who: 0, start: '9:00', end: '16:00', text: 'Занята 9:00–16:00', c: 'gray', kind: 'busy' },
-  { day: '11', who: 0, start: '9:00', end: '15:00', text: 'Занята 9:00–15:00', c: 'gray', kind: 'busy' },
-  { day: '9',  who: 0, start: '6:00', end: '21:30', text: 'Занята до 21:30',  c: 'gray', kind: 'busy' },
-  { day: '10', who: 0, start: '6:00', end: '24:00', text: 'Занята весь день', c: 'gray', kind: 'busy' },
-
-  // Startup Pitch & Networking in Dubai (Startup Valley), MAKTABI Business Center (DWTC) — 8 дек, 18:00–21:00 (Света, Рома); платно
-  { day: '8',  who: 1, start: '18:00', end: '21:00', text: 'Startup Pitch & Networking · MAKTABI (DWTC) · 18 $', c: 'peach', kind: 'solid', href: 'https://luma.com/wplmptzy' },
-  { day: '8',  who: 2, start: '18:00', end: '21:00', text: 'Startup Pitch & Networking · MAKTABI (DWTC) · 18 $', c: 'peach', kind: 'solid', href: 'https://luma.com/wplmptzy' },
-
-  // Capital Gathering F1, Абу-Даби — 5 дек, 16:30–20:30 по Дубаю; Света — сплошной, Маша — штриховка; заявка на одобрении
-  { day: '5',  who: 0, start: '16:30', end: '20:30', text: 'Capital Gathering F1 · Абу-Даби · заявка на одобрении', c: 'mint', kind: 'hatch', href: 'https://luma.com/my3m1ane' },
-  { day: '5',  who: 1, start: '16:30', end: '20:30', text: 'Capital Gathering F1 · Абу-Даби · заявка на одобрении', c: 'mint', kind: 'solid', href: 'https://luma.com/my3m1ane' },
-
-  // Физтех-квартирник, 7 дек, 17:00–23:00 по Дубаю (Света), штриховка = kind 'hatch'
-  { day: '7',  who: 1, start: '17:00', end: '23:00', text: 'Физтех-квартирник · 100–200 $', c: 'lavender', kind: 'hatch' },
-
-  // The Capybara Party, Helipad by Frozen Cherry, Dubai Festival City Mall — 12 дек, 17:00–22:00 (Маша, Света)
-  { day: '12', who: 0, start: '16:30', end: '17:00', text: '', c: 'rose', kind: 'buf' },
-  { day: '12', who: 0, start: '17:00', end: '22:00', text: 'The Capybara Party · Helipad by Frozen Cherry · 120 AED', c: 'rose', kind: 'solid' },
-  { day: '12', who: 0, start: '22:00', end: '22:30', text: '', c: 'rose', kind: 'buf' },
-  { day: '12', who: 1, start: '16:30', end: '17:00', text: '', c: 'rose', kind: 'buf' },
-  { day: '12', who: 1, start: '17:00', end: '22:00', text: 'The Capybara Party · Helipad by Frozen Cherry · 120 AED', c: 'rose', kind: 'solid' },
-  { day: '12', who: 1, start: '22:00', end: '22:30', text: '', c: 'rose', kind: 'buf' },
-  { day: '12', who: 2, start: '16:30', end: '17:00', text: '', c: 'rose', kind: 'hatchbuf' },
-  { day: '12', who: 2, start: '17:00', end: '22:00', text: 'The Capybara Party · Helipad by Frozen Cherry · 120 AED', c: 'rose', kind: 'hatch' },
-  { day: '12', who: 2, start: '22:00', end: '22:30', text: '', c: 'rose', kind: 'hatchbuf' }
-];
-
-function mins(t) { var p = t.split(':'); return (+p[0]) * 60 + (+p[1] || 0); }
-function y(t) { return (mins(t) - FROM * 60) / 60 * HH; }
-
-var root = document.getElementById('days');
-document.documentElement.style.setProperty('--hh', HH + 'px');
-
-DAYS.forEach(function (d) {
-  var sec = document.createElement('section');
-  sec.className = 'day';
-  sec.innerHTML = '<div class="dayhead"><span class="num">' + d[0] + ' дек</span><span class="dow">' + d[1] + '</span></div>';
-
-  var dayNotes = NOTES.filter(function (n) { return n.day === d[0]; });
-  if (dayNotes.length) {
-    var nr = document.createElement('div'); nr.className = 'notes';
-    nr.appendChild(document.createElement('span'));
-    [0, 1, 2].forEach(function (i) {
-      var cell = document.createElement('div');
-      dayNotes.filter(function (n) { return n.who === i; }).forEach(function (n) {
-        var el = document.createElement('div'); el.className = 'note'; el.textContent = n.text;
-        cell.appendChild(el);
-      });
-      nr.appendChild(cell);
-    });
-    sec.appendChild(nr);
-  }
-
-  var body = document.createElement('div');
-  body.className = 'body';
-  body.style.height = (TO - FROM) * HH + 'px';
-
-  var axis = document.createElement('div'); axis.className = 'axis';
-  for (var h = FROM; h < TO; h++) {
-    var s = document.createElement('span');
-    s.style.top = (h - FROM) * HH + 'px';
-    s.textContent = (h < 10 ? '0' : '') + h + ':00';
-    axis.appendChild(s);
-  }
-  body.appendChild(axis);
-
-  var plane = document.createElement('div'); plane.className = 'plane';
-  var cols = [0, 1, 2].map(function (i) {
-    var c = document.createElement('div'); c.className = 'col'; plane.appendChild(c); return c;
-  });
-
-  BANDS.filter(function (b) { return b.day === d[0]; }).forEach(function (b) {
-    (b.who || [0, 1, 2]).forEach(function (i) {
-      var el = document.createElement('div'); el.className = 'band';
-      el.style.top = y(b.start) + 'px';
-      el.style.height = (y(b.end) - y(b.start)) + 'px';
-      el.style.background = rgba(b.c, 0.36);
-      el.style.borderTop = '1px dashed ' + rgba(b.c, 0.8);
-      el.style.borderBottom = '1px dashed ' + rgba(b.c, 0.8);
-      var lab = document.createElement('b'); lab.textContent = b.label || '';
-      el.appendChild(lab);
-      cols[i].appendChild(el);
-    });
-  });
-
-  EVENTS.filter(function (e) { return e.day === d[0]; }).forEach(function (e) {
-    var el = document.createElement(e.href ? 'a' : 'div'); el.className = 'ev';
-    if (e.href) { el.href = e.href; el.target = '_blank'; el.rel = 'noopener'; }
-    el.style.top = y(e.start) + 'px';
-    el.style.height = (y(e.end) - y(e.start)) + 'px';
-    if (e.kind === 'buf') {
-      el.style.background = rgba(e.c, 0.28);
-      el.style.border = '1px dashed ' + rgba(e.c, 0.75);
-    } else if (e.kind === 'hatchbuf') {
-      el.style.background = 'repeating-linear-gradient(45deg, ' + rgba(e.c, 0.26) + ' 0 7px, ' + rgba(e.c, 0.08) + ' 7px 14px)';
-      el.style.border = '1px dashed ' + rgba(e.c, 0.75);
-    } else if (e.kind === 'busy' || e.kind === 'hatch') {
-      el.style.background = 'repeating-linear-gradient(45deg, ' + rgba(e.c, 0.30) + ' 0 7px, ' + rgba(e.c, 0.13) + ' 7px 14px)';
-      el.style.border = '1px solid ' + rgba(e.c, 0.6);
-    } else {
-      el.style.background = rgba(e.c, 0.62);
-      el.style.border = '1px solid ' + rgba(e.c, 0.9);
-    }
-    el.textContent = e.text;
-    cols[e.who].appendChild(el);
-  });
-
-  body.appendChild(plane);
-  sec.appendChild(body);
-  root.appendChild(sec);
-});
-</script>
+<button class="add" id="add">+ Карточка</button>
+<dialog id="dlg"></dialog>
+<script src="app.js"></script>
 </body>
 </html>
